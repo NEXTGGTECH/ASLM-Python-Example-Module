@@ -90,22 +90,14 @@ def create_app() -> Flask:
 
         # Build a lookup table from manifest setting definitions.
         manifest_path = _BASE_DIR / "ASLM_Module.json"
-        setting_meta: dict[str, dict[str, Any]] = {}
         try:
             manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            for s in manifest.get("settings", []):
-                key = s.get("key", "")
-                setting_meta[key] = {
-                    "type": s.get("type", "string"),
-                    "name": s.get("name", key),
-                    "description": s.get("description", ""),
-                    "allowedValues": s.get("allowedValues"),
-                    "default": s.get("default"),
-                }
-        except Exception:
-            pass
+        except (OSError, ValueError):
+            # Runtime values are still available when the manifest cannot be read.
+            manifest = {}
+        setting_meta = {s["key"]: s for s in manifest.get("settings", []) if s.get("key")}
 
-        # Join runtime values with type, labels, and allowedValues for the UI table.
+        # Join runtime values with the dependency metadata used by the settings table.
         enriched = []
         for key, value in settings.items():
             meta = setting_meta.get(key, {})
@@ -117,6 +109,7 @@ def create_app() -> Flask:
                 "description": meta.get("description", ""),
                 "allowedValues": meta.get("allowedValues"),
                 "default": meta.get("default"),
+                "dependsOn": meta.get("dependsOn"),
             })
 
         return jsonify({"settings": enriched})
@@ -324,12 +317,18 @@ def _manifest_summary() -> dict[str, Any]:
     deps = manifest.get("dependencies") or {}
 
     return {
+        "fileVersion": manifest.get("fileVersion"),
         "id": manifest.get("id"),
         "name": manifest.get("name"),
         "version": manifest.get("version"),
         "type": manifest.get("type"),
         "author": manifest.get("author"),
         "hasPage": manifest.get("hasPage"),
+        "supportedPlatforms": manifest.get("supportedPlatforms", []),
+        "engines": [
+            {key: engine.get(key) for key in ("id", "version", "supportedPlatforms")}
+            for engine in manifest.get("engines", [])
+        ],
         "downloadsBridge": {
             "protocolVersion": bridge.get("protocolVersion"),
             "entryPoint": bridge.get("entryPoint"),

@@ -87,6 +87,7 @@
             <p class="card-lead">
                 Values from <code>settings.json</code> merged with manifest defaults. Each row maps to <code>main.py get_setting --key …</code> / <code>set_setting --key … --value …</code>.
                 Types <code>theme</code> and <code>locale</code> are host-only (setExec with <code>--file</code>); <code>path</code>, <code>data</code>, <code>models</code> are normally ASLM-managed paths.
+                In ASLM, a setting with <code>dependsOn</code> appears only when the referenced Boolean setting is visible and enabled.
             </p>
             <div class="table-scroll">
                 <table class="settings-table">
@@ -95,13 +96,14 @@
                             <th class="col-key">Key</th>
                             <th class="col-name">Name</th>
                             <th class="col-type">Type</th>
+                            <th class="col-dependency">Depends on</th>
                             <th class="col-value">Value</th>
                             <th class="col-default">Default</th>
                             <th class="col-desc">Description</th>
                         </tr>
                     </thead>
                     <tbody id="settings-table-body">
-                        <tr><td colspan="6"><p class="state-msg">Loading…</p></td></tr>
+                        <tr><td colspan="7"><p class="state-msg">Loading…</p></td></tr>
                     </tbody>
                 </table>
             </div>

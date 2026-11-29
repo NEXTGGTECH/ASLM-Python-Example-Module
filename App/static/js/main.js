@@ -173,17 +173,30 @@ async function loadInfo() {
         const bridge = manifest.downloadsBridge || {};
         const interop = manifest.moduleInterop || {};
         const deps = manifest.dependencies || {};
-        const engines = (deps.engines || [])
+        const dependencyEngines = (deps.engines || [])
             .map((e) => `<li><code>${escHtml(e.id)}</code> — libraries: ${escHtml((e.libraries || []).join(", ") || "—")}</li>`)
+            .join("");
+        const platforms = (manifest.supportedPlatforms || [])
+            .map((platform) => platform.key || `${platform.os}-${platform.arch}`)
+            .join(", ");
+        const providedEngines = (manifest.engines || [])
+            .map((engine) => {
+                const enginePlatforms = (engine.supportedPlatforms || [])
+                    .map((platform) => platform.key || `${platform.os}-${platform.arch}`)
+                    .join(", ");
+                return `<li><code>${escHtml(engine.id)}</code> v${escHtml(engine.version || "")} — ${escHtml(enginePlatforms || "—")}</li>`;
+            })
             .join("");
 
         setHtml("manifest-table", `
             <table class="kv-table">
-                <tr><td>Module</td><td><code>${escHtml(manifest.id)}</code> v${escHtml(manifest.version)} (${escHtml(manifest.type)})</td></tr>
+                <tr><td>Module</td><td><code>${escHtml(manifest.id)}</code> v${escHtml(manifest.version)} (${escHtml(manifest.type)}) — ModulesAPI v${escHtml(manifest.fileVersion)}</td></tr>
+                <tr><td>Platforms</td><td>${escHtml(platforms || "—")}</td></tr>
+                <tr><td>Provided engines</td><td><ul style="margin:0;padding-left:18px">${providedEngines || "<li>—</li>"}</ul></td></tr>
                 <tr><td>Settings</td><td>${escHtml(manifest.settingsCount)} keys — types: ${escHtml((manifest.settingTypes || []).join(", "))}</td></tr>
                 <tr><td>Downloads bridge</td><td>v${escHtml(bridge.protocolVersion)} — ${escHtml((bridge.operations || []).join(", "))}</td></tr>
                 <tr><td>Module interop</td><td>v${escHtml(interop.protocolVersion)} — client ${interop.clientEnabled ? "enabled" : "disabled"}</td></tr>
-                <tr><td>Dependencies</td><td><ul style="margin:0;padding-left:18px">${engines || "<li>—</li>"}</ul></td></tr>
+                <tr><td>Dependencies</td><td><ul style="margin:0;padding-left:18px">${dependencyEngines || "<li>—</li>"}</ul></td></tr>
             </table>
         `);
     } else {
@@ -199,7 +212,7 @@ async function loadSettings() {
     const settings = data.settings || [];
 
     if (!settings.length) {
-        setHtml("settings-table-body", `<tr><td colspan="6"><p class="state-msg">No settings.</p></td></tr>`);
+        setHtml("settings-table-body", `<tr><td colspan="7"><p class="state-msg">No settings.</p></td></tr>`);
         return;
     }
 
@@ -217,11 +230,15 @@ async function loadSettings() {
             s.allowedValues && s.allowedValues.length
                 ? `<div class="text-muted" style="margin-top:var(--space-4)">allowed: ${escHtml(s.allowedValues.join(", "))}</div>`
                 : "";
+        const dependencyDisplay = s.dependsOn
+            ? `<code>${escHtml(s.dependsOn)}</code> = true`
+            : "—";
         return `
             <tr>
                 <td class="col-key"><code>${escHtml(s.key)}</code></td>
                 <td class="col-name">${escHtml(s.name || s.key)}</td>
                 <td class="col-type">${typeBadge(s.type)}</td>
+                <td class="col-dependency">${dependencyDisplay}</td>
                 <td class="col-value">${valueDisplay}</td>
                 <td class="col-default">${defaultDisplay}</td>
                 <td class="col-desc">${escHtml(s.description || "")}${allowed}</td>

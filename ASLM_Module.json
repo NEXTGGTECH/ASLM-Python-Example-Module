@@ -1,5 +1,5 @@
 {
-    "fileVersion": 1,
+    "fileVersion": 2,
     "id": "aslm-python-example",
     "name": "Example Python Module",
     "description": "This module a reference ASLM API for defining settings, publishing a download catalog, receiving the ASLM theme and locale, and communicating with other modules",
@@ -16,6 +16,33 @@
         "type": "github",
         "repo": "NEXTGGTECH/ASLM-Python-Example-Module"
     },
+    "supportedPlatforms": [
+        {
+            "os": "windows",
+            "arch": "amd64",
+            "key": "windows-amd64"
+        },
+        {
+            "os": "windows",
+            "arch": "arm64",
+            "key": "windows-arm64"
+        },
+        {
+            "os": "macos",
+            "arch": "arm64",
+            "key": "macos-arm64"
+        },
+        {
+            "os": "macos",
+            "arch": "amd64",
+            "key": "macos-amd64"
+        },
+        {
+            "os": "linux",
+            "arch": "amd64",
+            "key": "linux-amd64"
+        }
+    ],
     "update": {
         "mode": "release",
         "channel": "release",
@@ -98,7 +125,8 @@
             "default": 0.25,
             "engine": "python-runtime",
             "getExec": "main.py get_setting --key example-number",
-            "setExec": "main.py set_setting --key example-number --value {value}"
+            "setExec": "main.py set_setting --key example-number --value {value}",
+            "dependsOn": "example-bool"
         },
         {
             "key": "example-password",
@@ -121,7 +149,8 @@
             ],
             "engine": "python-runtime",
             "getExec": "main.py get_setting --key example-select",
-            "setExec": "main.py set_setting --key example-select --value {value}"
+            "setExec": "main.py set_setting --key example-select --value {value}",
+            "dependsOn": "example-bool"
         },
         {
             "key": "python-runtime",

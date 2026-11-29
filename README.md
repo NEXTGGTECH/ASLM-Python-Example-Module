@@ -13,10 +13,18 @@ This module a reference ASLM API for defining settings, publishing a download ca
 
 | API | Version | Usage |
 | --- | --- | --- |
-| Modules API | v1 | Module manifest schema (`fileVersion`) |
+| Modules API | v2 | Module manifest schema (`fileVersion`) |
 | Engines API | v2 | ASLM-provided `python-runtime` |
 | Downloads Bridge | v1 | Catalog requests and responses over JSON stdin/stdout |
 | Module Interop | v1 | HTTP API for module discovery, ports, and startup |
+
+## Supported platforms
+
+| OS | ARCH |
+| --- | --- |
+| Windows | AMD64/ARM64 |
+| MacOS | AMD64/ARM64 |
+| Linux | AMD64 |
 
 ## License
 
