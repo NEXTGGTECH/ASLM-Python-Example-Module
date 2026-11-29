@@ -3,7 +3,7 @@
     "id": "aslm-python-example",
     "name": "Example Python Module",
     "description": "This module a reference ASLM API for defining settings, publishing a download catalog, receiving the ASLM theme and locale, and communicating with other modules",
-    "version": "1.0",
+    "version": "1.1",
     "author": "NEXTGGTECH",
     "type": "ui",
     "category": [
