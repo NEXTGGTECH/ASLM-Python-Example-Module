@@ -1,0 +1,23 @@
+# Example Python Module
+
+This module a reference ASLM API for defining settings, publishing a download catalog, receiving the ASLM theme and locale, and communicating with other modules
+
+## Links
+- **[ASLM](https://github.com/NEXTGGTECH/ASLM)**
+- **[ASLM Docs](https://aslm.nextggtech.com/docs/)**
+- [ASLM-Python-Example-Module [this module]](https://github.com/NEXTGGTECH/ASLM-Python-Example-Module)
+- [ASLM-NodeJS-Example-Module](https://github.com/NEXTGGTECH/ASLM-NodeJS-Example-Module)
+- [ASLM-Ruby-Example-Module](https://github.com/NEXTGGTECH/ASLM-Ruby-Example-Module)
+
+## ASLM API
+
+| API | Version | Usage |
+| --- | --- | --- |
+| Modules API | v1 | Module manifest schema (`fileVersion`) |
+| Engines API | v2 | ASLM-provided `python-runtime` |
+| Downloads Bridge | v1 | Catalog requests and responses over JSON stdin/stdout |
+| Module Interop | v1 | HTTP API for module discovery, ports, and startup |
+
+## License
+
+This project is licensed under the [MIT License](LICENSE.md).
